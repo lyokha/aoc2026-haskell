@@ -1,0 +1,26 @@
+name:                       aoc2026-haskell
+version:                    0.0.0.1
+synopsis:                   My solutions for Advent of Code 2026
+homepage:                   https://github.com/lyokha/aoc2026-haskell
+license:                    BSD3
+license-file:               LICENSE
+author:                     Alexey Radkov <alexey.radkov@gmail.com>
+maintainer:                 Alexey Radkov <alexey.radkov@gmail.com>
+stability:                  experimental
+copyright:                  2026 Alexey Radkov
+category:                   Education
+build-type:                 Simple
+cabal-version:              1.20
+
+flag Z3
+  description:              Build Z3 bindings.
+
+executable aoc2026
+  default-language:         GHC2021
+  build-depends:            base >= 4.10 && < 5
+
+  main-is:                  main.hs
+  other-modules:            Aoc01
+
+  ghc-options:             -Wall
+
