@@ -18,4 +18,5 @@ main = do
         input <- takeWhile (/= '\n') <$> readFile "input02.txt"
         putStrLn ">>> Day 2"
         print $ aoc02p1 input
+        print $ aoc02p2 input
 
