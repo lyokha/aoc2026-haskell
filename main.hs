@@ -4,6 +4,7 @@ import Control.Monad
 import System.Environment
 
 import Aoc01
+import Aoc02
 
 main :: IO ()
 main = do
@@ -13,4 +14,8 @@ main = do
         putStrLn ">>> Day 1"
         print $ aoc01p1 input
         print $ aoc01p2 input
+    when (null args || "2" `elem` args) $ do
+        input <- takeWhile (/= '\n') <$> readFile "input02.txt"
+        putStrLn ">>> Day 2"
+        print $ aoc02p1 input
 

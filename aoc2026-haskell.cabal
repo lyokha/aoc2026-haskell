@@ -18,9 +18,10 @@ flag Z3
 executable aoc2026
   default-language:         GHC2021
   build-depends:            base >= 4.10 && < 5
+                          , containers
 
   main-is:                  main.hs
-  other-modules:            Aoc01
+  other-modules:            Aoc01 Aoc02
 
   ghc-options:             -Wall
 
