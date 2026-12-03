@@ -5,6 +5,7 @@ crafted with Haskell.
 |-----|---------------------------|---------------------------|
 | 1   | <ul><li>- [x] </li></ul>    | <ul><li>- [x] </li></ul>    |
 | 2   | <ul><li>- [x] </li></ul>    | <ul><li>- [x] </li></ul>    |
+| 3   | <ul><li>- [x] </li></ul>    | <ul><li>- [x] </li></ul>    |
 
 Build with
 
@@ -30,5 +31,10 @@ $ hyperfine -n aoc2026 -w 2 -r 5 -N "$(cabal list-bin aoc2026) 2"
 Benchmark 1: aoc2026
   Time (mean ± σ):       3.6 ms ±   0.2 ms    [User: 1.7 ms, System: 1.7 ms]
   Range (min … max):     3.3 ms …   3.9 ms    5 runs
+
+$ hyperfine -n aoc2026 -w 2 -r 5 -N "$(cabal list-bin aoc2026) 3"
+Benchmark 1: aoc2026
+  Time (mean ± σ):      55.5 ms ±   1.9 ms    [User: 51.6 ms, System: 3.4 ms]
+  Range (min … max):    53.8 ms …  57.9 ms    5 runs
 ```
 

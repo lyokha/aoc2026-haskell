@@ -5,6 +5,7 @@ import System.Environment
 
 import Aoc01
 import Aoc02
+import Aoc03
 
 main :: IO ()
 main = do
@@ -19,4 +20,9 @@ main = do
         putStrLn ">>> Day 2"
         print $ aoc02p1 input
         print $ aoc02p2 input
+    when (null args || "3" `elem` args) $ do
+        input <- lines <$> readFile "input03.txt"
+        putStrLn ">>> Day 2"
+        print $ aoc03p1 input
+        print $ aoc03p2 input
 

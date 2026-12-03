@@ -21,7 +21,7 @@ executable aoc2026
                           , containers
 
   main-is:                  main.hs
-  other-modules:            Aoc01 Aoc02
+  other-modules:            Aoc01 Aoc02 Aoc03
 
   ghc-options:             -Wall
 
