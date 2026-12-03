@@ -26,12 +26,9 @@ steps path = zipWith (\a -> (a :) . pure) path $ drop 1 path
 distance :: String -> Int
 distance = foldr (\v -> ((distances ! v) +)) 0 . steps
 
-firstStep :: String -> Int
-firstStep = (distances !) . (startRoad :) . take 1
-    where startRoad = maybe undefined fst $ uncons road
-
 aoc02p1:: String -> Int
-aoc02p1 = (+) <$> distance <*> firstStep
+aoc02p1 = distance . (startRoad :)
+    where startRoad = maybe undefined fst $ uncons road
 
 longestSteps :: String
 longestSteps = maybe undefined (\(h, t) -> h : reverse t) $ uncons road
@@ -41,10 +38,9 @@ sortPath = M.fromList . map ((,) <$> NE.head <*> NE.toList) . NE.group . sort
 
 longestPath :: String -> [Char]
 longestPath path =
-    foldr (\v -> let vs = fromMaybe "" $ M.lookup v $ sortPath path
-                 in (vs ++)
-          ) [] longestSteps
+    foldr (\v -> ((fromMaybe "" $ M.lookup v $ sortPath path) ++)) []
+        longestSteps
 
 aoc02p2:: String -> Int
-aoc02p2 = ((+) <$> distance <*> firstStep) . longestPath
+aoc02p2 = aoc02p1 . longestPath
 
