@@ -29,8 +29,8 @@ aoc03p2 rows =
         foldr (\((x1, y1), (x2, y2)) a ->
                    let dx = x2 - x1
                        dy = y2 - y1
-                       p1 =  (x1 - dy, y1 + dx)
-                       p2 =  (x2 - dy, y2 + dx)
+                       p1 = (x1 - dy, y1 + dx)
+                       p2 = (x2 - dy, y2 + dx)
                    in if validAltPoint p1 && validAltPoint p2 &&
                          p1 `S.member` allPoints' && p2 `S.member` allPoints'
                           then a + 1 else a
@@ -38,6 +38,6 @@ aoc03p2 rows =
     where pairs ps = [(a, b) | a@(x1, y1) <- ps, b@(x2, y2) <- ps
                              , x2 > x1, y2 > y1
                      ]
-          validAltPoint (x, y) = x >= 0 && y < depth
-          depth = length rows
+          validAltPoint (x, y) = x >= 0 && y < height
+          height = length rows
 

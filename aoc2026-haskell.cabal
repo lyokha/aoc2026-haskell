@@ -12,16 +12,13 @@ category:                   Education
 build-type:                 Simple
 cabal-version:              1.20
 
-flag Z3
-  description:              Build Z3 bindings.
-
 executable aoc2026
   default-language:         GHC2021
   build-depends:            base >= 4.10 && < 5
                           , containers
 
   main-is:                  main.hs
-  other-modules:            Aoc01 Aoc02 Aoc03
+  other-modules:            Aoc01 Aoc02 Aoc03 Aoc04
 
   ghc-options:             -Wall
 
