@@ -11,7 +11,7 @@ cmps (x : xs) (y : ys) = case cmp x y of EQ -> cmps xs ys; v -> v
 cmps _ _ = EQ
 
 groups :: String -> [[String]]
-groups s = map (map $ map snd) $
+groups s = map (filter (any (/= '?')) . map (map snd)) $
     foldr (\i -> (groupBy ((==) `on` (`div` i) . fst) (zip [0 ..] s) :))
         [] [1 .. length s]
 
