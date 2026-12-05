@@ -7,6 +7,7 @@ import Aoc01
 import Aoc02
 import Aoc03
 import Aoc04
+import Aoc05
 
 main :: IO ()
 main = do
@@ -31,4 +32,10 @@ main = do
         putStrLn ">>> Day 4"
         print $ aoc04 input
         print $ aoc04 $ pure $ concat input
+    when (null args || "5" `elem` args) $ do
+        input <- words <$> readFile "input05.txt"
+        putStrLn ">>> Day 5"
+        let bs = map read input
+        print $ aoc05p1 bs
+        print $ aoc05p2 bs
 
