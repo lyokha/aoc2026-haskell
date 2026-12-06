@@ -8,6 +8,7 @@ crafted with Haskell.
 | 3   | <ul><li>- [x] </li></ul>    | <ul><li>- [x] </li></ul>    |
 | 4   | <ul><li>- [x] </li></ul>    | <ul><li>- [x] </li></ul>    |
 | 5   | <ul><li>- [x] </li></ul>    | <ul><li>- [x] </li></ul>    |
+| 6   | <ul><li>- [x] </li></ul>    | <ul><li>- [x] </li></ul>    |
 
 Build with
 
@@ -48,5 +49,10 @@ $ hyperfine -n aoc2026 -w 2 -r 5 -N "$(cabal list-bin aoc2026) 5"
 Benchmark 1: aoc2026
   Time (mean ± σ):      98.6 ms ±   4.1 ms    [User: 89.9 ms, System: 7.9 ms]
   Range (min … max):    91.5 ms … 102.0 ms    5 runs
+
+$ hyperfine -n aoc2026 -w 2 -r 5 -N "$(cabal list-bin aoc2026) 6"
+Benchmark 1: aoc2026
+  Time (mean ± σ):      39.6 ms ±   0.5 ms    [User: 32.9 ms, System: 6.1 ms]
+  Range (min … max):    39.0 ms …  40.2 ms    5 runs
 ```
 

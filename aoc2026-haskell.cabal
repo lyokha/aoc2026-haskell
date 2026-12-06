@@ -19,7 +19,7 @@ executable aoc2026
                           , unordered-containers
 
   main-is:                  main.hs
-  other-modules:            Aoc01 Aoc02 Aoc03 Aoc04 Aoc05
+  other-modules:            Aoc01 Aoc02 Aoc03 Aoc04 Aoc05 Aoc06
 
   ghc-options:             -Wall
 

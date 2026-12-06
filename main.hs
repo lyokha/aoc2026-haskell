@@ -8,6 +8,7 @@ import Aoc02
 import Aoc03
 import Aoc04
 import Aoc05
+import Aoc06
 
 main :: IO ()
 main = do
@@ -38,4 +39,10 @@ main = do
         let bs = map read input
         print $ aoc05p1 bs
         print $ aoc05p2 bs
+    when (null args || "6" `elem` args) $ do
+        input <- lines <$> readFile "input06.txt"
+        putStrLn ">>> Day 6"
+        let grid = aoc06Grid input
+        print $ aoc06p1 grid
+        print $ aoc06p2 grid
 
