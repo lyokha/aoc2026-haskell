@@ -1,5 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
-
 module Aoc06 (aoc06Grid, aoc06p1, aoc06p2) where
 
 import Control.Monad (join)
@@ -58,29 +56,38 @@ aoc06p1 (vs, corners) =
 
 aoc06p2 :: Grid -> (Int, Int)
 aoc06p2 (vs, corners) =
-    let coords v1 v2 = sort $ snd $ snd $ maybe undefined fst $ uncons $
-            dropWhile ((4 > ) . length . snd . snd) $
+    let coords v1 v2 = snd $ snd $ maybe undefined fst $ uncons $
+            dropWhile ((lenVsOfInterest > ) . length . snd . snd) $
                 scanl (\a@(v, (sl, cs)) i ->
                            let x = i `mod` sideLen
                                y = i `div` sideLen
                                x' = if even y then x else sideLen - x
-                               vn = nextPoint sl $ map ((,) <$> (vs !) <*> id)
-                                  $ deleteVisited sl $ vs ! v
-                           in if length cs > 3
+                           in if length cs >= lenVsOfInterest
                                   then a
-                                  else if vn `elem` verticesOfInterest
-                                              then (vn, (HS.insert vn sl
-                                                        ,(vn, (x', y)) : cs)
-                                                   )
-                                              else (vn, (HS.insert vn sl, cs))
-                      ) (v2, (HS.fromList [v1, v2], [])) [2 :: Int ..]
-        nextPoint sl = snd .
-            minimumBy (\(iv1, _) (iv2, _) ->
-                           let vv1 = length $ deleteVisited sl iv1
-                               vv2 = length $ deleteVisited sl iv2
-                           in if vv1 == vv2
-                                  then compare (length iv2) (length iv1)
-                                  else compare vv1 vv2
+                                  else let vn = nextVertex sl
+                                              $ map ((,) <$> (vs !) <*> id)
+                                              $ deleteVisited sl $ vs ! v
+                                           sln = HS.insert vn sl
+                                       in  (vn
+                                           ,(sln, if vn `elem` vsOfInterest
+                                                      then (vn, (x', y)) : cs
+                                                      else cs
+                                            )
+                                           )
+                      ) (v2, (HS.fromList [v1, v2], start)) [2 :: Int ..]
+            where start = (if v1 `elem` vsOfInterest
+                               then pure (v1, (0, 0))
+                               else []) ++
+                          if v2 `elem` vsOfInterest
+                              then pure (v2, (1, 0))
+                              else []
+        nextVertex sl = snd .
+            minimumBy (\(v1, _) (v2, _) ->
+                           let vl1 = length $ deleteVisited sl v1
+                               vl2 = length $ deleteVisited sl v2
+                           in if vl1 == vl2
+                                  then compare (length v2) (length v1)
+                                  else compare vl1 vl2
                       )
         deleteVisited sl = HS.toList . ((`HS.difference` sl) . HS.fromList)
     in join bimap (round @Double
@@ -92,8 +99,9 @@ aoc06p2 (vs, corners) =
                                        (c1, c2) : (c1, c3) : a
                                    _ -> undefined
                       ) [] [0 .. 3]
-          verticesOfInterest = [1, 2, 3, 2026]
-          affineTransCoords = \case
+          vsOfInterest = [1, 2, 3, 2026]
+          lenVsOfInterest = length vsOfInterest
+          affineTransCoords cs = case sort cs of
               [(1, (x1, y1)), (2, (x2, y2)), (3, (x3, y3)), (2026, (x4, y4))]
                 ->
                   let det = (x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1)

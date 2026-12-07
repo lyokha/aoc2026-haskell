@@ -52,7 +52,7 @@ Benchmark 1: aoc2026
 
 $ hyperfine -n aoc2026 -w 2 -r 5 -N "$(cabal list-bin aoc2026) 6"
 Benchmark 1: aoc2026
-  Time (mean ± σ):      39.6 ms ±   0.5 ms    [User: 32.9 ms, System: 6.1 ms]
-  Range (min … max):    39.0 ms …  40.2 ms    5 runs
+  Time (mean ± σ):      40.2 ms ±   1.1 ms    [User: 35.7 ms, System: 4.2 ms]
+  Range (min … max):    38.7 ms …  41.9 ms    5 runs
 ```
 
