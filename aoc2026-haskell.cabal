@@ -17,9 +17,11 @@ executable aoc2026
   build-depends:            base >= 4.10 && < 5
                           , containers
                           , unordered-containers
+                          , parsec
 
   main-is:                  main.hs
   other-modules:            Aoc01 Aoc02 Aoc03 Aoc04 Aoc05 Aoc06
+                            Aoc07
 
   ghc-options:             -Wall
 

@@ -9,6 +9,7 @@ import Aoc03
 import Aoc04
 import Aoc05
 import Aoc06
+import Aoc07
 
 main :: IO ()
 main = do
@@ -45,4 +46,13 @@ main = do
         let grid = aoc06Grid input
         print $ aoc06p1 grid
         print $ aoc06p2 grid
+    when (null args || "7" `elem` args) $ do
+        input <- lines <$> readFile "input07.txt"
+        putStrLn ">>> Day 7"
+        let tree = aoc07BuildTree input
+        print tree
+        let extTree = aoc07ExtendNodes tree
+        print extTree
+        print $ aoc07 tree "SHOVEL"
+        print $ aoc07 extTree "X"
 

@@ -9,6 +9,7 @@ crafted with Haskell.
 | 4   | <ul><li>- [x] </li></ul>    | <ul><li>- [x] </li></ul>    |
 | 5   | <ul><li>- [x] </li></ul>    | <ul><li>- [x] </li></ul>    |
 | 6   | <ul><li>- [x] </li></ul>    | <ul><li>- [x] </li></ul>    |
+| 7   | <ul><li>- [x] </li></ul>    | <ul><li>- [ ] </li></ul>    |
 
 Build with
 
