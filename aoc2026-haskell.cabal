@@ -21,7 +21,7 @@ executable aoc2026
 
   main-is:                  main.hs
   other-modules:            Aoc01 Aoc02 Aoc03 Aoc04 Aoc05 Aoc06
-                            Aoc07
+                            Aoc07 Aoc08
 
   ghc-options:             -Wall
 

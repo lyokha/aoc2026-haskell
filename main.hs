@@ -2,6 +2,8 @@ module Main where
 
 import Control.Monad
 import System.Environment
+import Data.List
+import Data.Char
 
 import Aoc01
 import Aoc02
@@ -10,6 +12,7 @@ import Aoc04
 import Aoc05
 import Aoc06
 import Aoc07
+import Aoc08
 
 main :: IO ()
 main = do
@@ -55,4 +58,16 @@ main = do
         print extTree
         print $ aoc07 tree "SHOVEL"
         print $ aoc07 extTree "X"
+    when (null args || "8" `elem` args) $ do
+        params <- lines <$> readFile "input08.txt"
+        putStrLn ">>> Day 8"
+        case params of
+            seed' : start' : len' : _ -> do
+                let seed = maybe undefined snd $ uncons
+                         $ dropWhile (/= ' ') seed'
+                    start = read $ dropWhile (not . isDigit) start'
+                    len = read $ dropWhile (not . isDigit) len'
+                print $ aoc08p1 seed start len
+            _ -> undefined
+
 
