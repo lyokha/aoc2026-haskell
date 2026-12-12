@@ -13,6 +13,7 @@ import Aoc05
 import Aoc06
 import Aoc07
 import Aoc08
+import Aoc11
 
 main :: IO ()
 main = do
@@ -69,5 +70,12 @@ main = do
                     len = read $ dropWhile (not . isDigit) len'
                 print $ aoc08p1 seed start len
             _ -> undefined
+    when (null args || "11" `elem` args) $ do
+        input <- lines <$> readFile "input11.txt"
+        putStrLn ">>> Day 11"
+        let (pipe, pipeR) =
+                unzip $ map aoc11BuildFuncs $ aoc11BuildInstPipe input
+        print $ aoc11p1 2026 pipe
+        print $ aoc11p2 2026 $ reverse pipeR
 
 
